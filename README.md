@@ -1,26 +1,26 @@
 # How Much of a Photo Can You Throw Away?
 ![Original photo and three compressed versions](figures/hero.png)
 
-# We found out that a 512 x 512 photo can be stored 13 times smaller with about 10.1% error, tilting the striped image by 5 degrees makes it 69 times harder to compress.
+**We found out that a 512 x 512 photo can be stored 13 times smaller with about 10.1% error, while tilting a striped image by 5 degrees makes it 69 times harder to compress.**
 ## The question
-We wanted to use linear algebra methods and Pyhon to practice compressing images. We wanted to determine the best rank for image approximation that had a low error but also the greatest compression. Greyscale matrices are a matrix of numbers, so SVD provides a way to analyze the tradeoff between storage and quality.
+We wanted to use linear algebra methods and Python to practice compressing images. We also wanted to determine the best rank for image approximation that had a low error but also the greatest compression. Greyscale images are matrices of numbers, so SVD provides a way to analyze the tradeoff between storage and quality.
 ## The idea
 A grayscale image is a matrix of brightness values. The singular
 value decomposition (SVD) writes any matrix as a sum of simple
 rank-one pieces, ordered from most to least important:
 $$A = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T + \cdots$$
 Keeping only the first k pieces needs k(m + n + 1) numbers
-instead of mn. The Eckart-Young theorem says no other choice of
+instead of mn. The Eckart-Young Theorem says no other choice of
 k pieces gives a smaller error.
 ## Results
-1. **Storage vs. quality:** For the camera image, to get a relative error of 10% we needed rank k of 21. 
+1. **Storage vs. quality:** For the camera image, to get a relative error of 10% we needed rank k of 21, which meant that the compression ratio was 12.18, meaning that there were 12.18x fewer stored numbers. 
 ![Error vs. compression](figures/error_vs_ratio.png)
 2. **Which images the SVD likes.** Horizontal stripes need only k = 1 for 5% error, but tilting the same stripes by just 5 degrees needs k = 69. The checkerboard needs k = 2 while the disk needs k = 26 (13x more), because the SVD works best on patterns lined up with the rows and columns.
 ![Same stripes, different angles](figures/angles.png)
 ## Limitations
-Error doesn't always match how the compressed image looks like. Even though both the our camera photo and text photo used k=5, the text image looks significantly different from the original photo.
-We counted stored numbers instead of bytes. Pixels are 1-byte integers, but SVD factors are 8 byte decimals. The real savings are smaller than our ratios. 
-We only tested using greyscale photos. SVD compression will be different using colored photos.
+- Error doesn't always match how the compressed image looks. Even though both our camera photo and text photo used k=5, the text image looks significantly different from the original photo.
+- We counted stored numbers instead of bytes. Pixels are 1-byte integers, but SVD factors are 8 byte decimals. The real savings are smaller than our ratios. 
+- We only tested using greyscale photos. SVD compression will be different using colored photos.
 ## How to run it
 Open any notebook in `notebooks/`, click "Open in Colab", then
 Runtime -> Run all. Our functions are in `src/compress.py`.
@@ -30,6 +30,6 @@ Runtime -> Run all. Our functions are in `src/compress.py`.
 - C. Eckart and G. Young (1936), The approximation of one matrix
 by another of lower rank, Psychometrika 1, 211-218.
 ## Use of AI tools
-AI tools including Claude Opus 5.5 [whatever else you guys used] was used to debug code, checking the repo against the milestone checklist, and editing comments
+AI tools including Claude Opus 5.5 and Gemini within Google Colab were used to debug code, check the repo against the Milestone checklist, and edit comments.  
 ## About
 Treesa Abraham, Minna Azeem, Arnav Mehta, Catherine Phillips, Ali Wallam, MATH 344L, University of South Carolina, Fall 2026.
