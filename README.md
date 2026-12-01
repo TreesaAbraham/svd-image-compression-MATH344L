@@ -13,13 +13,14 @@ Keeping only the first k pieces needs k(m + n + 1) numbers
 instead of mn. The Eckart-Young theorem says no other choice of
 k pieces gives a smaller error.
 ## Results
-1. **Storage vs. quality:** [One sentence with numbers.]
+1. **Storage vs. quality:** For the camera image, to get a relative error of 10% we needed rank k of 21. 
 ![Error vs. compression](figures/error_vs_ratio.png)
-2. **[Which images the SVD likes.]** [Your Milestone 4 finding.]
+2. **Which images the SVD likes.** Horizontal stripes need only k = 1 for 5% error, but tilting the same stripes by just 5 degrees needs k = 69. The checkerboard needs k = 2 while the disk needs k = 26 (13x more), because the SVD works best on patterns lined up with the rows and columns.
 ![Same stripes, different angles](figures/angles.png)
 ## Limitations
-- [Example: our error measure does not always match what people
-see: the text image had a small error but was unreadable.]
+Error doesn't always match how the compressed image looks like. Even though both the our camera photo and text photo used k=5, the text image looks significantly different from the original photo.
+We counted stored numbers instead of bytes. Pixels are 1-byte integers, but SVD factors are 8 byte decimals. The real savings are smaller than our ratios. 
+We only tested using greyscale photos. SVD compression will be different using colored photos.
 ## How to run it
 Open any notebook in `notebooks/`, click "Open in Colab", then
 Runtime -> Run all. Our functions are in `src/compress.py`.
